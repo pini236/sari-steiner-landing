@@ -105,6 +105,13 @@
     animation: drawLine 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
+  /* Door intro line draw */
+  .door-line-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
   /* Fade in */
   .fade-in {
     opacity: 0;
@@ -263,6 +270,11 @@
 @keyframes breathe {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.8; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes marquee {

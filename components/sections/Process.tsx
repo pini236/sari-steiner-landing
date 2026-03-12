@@ -73,7 +73,7 @@ export function Process() {
 
       {/* Blueprint/floor plan */}
       <div
-        className="absolute top-[10%] left-[8%] w-48 h-48 pointer-events-none opacity-[0.04]"
+        className="absolute top-[10%] left-[8%] w-48 h-48 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${relativeScroll * 0.1}px)` }}
       >
         <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1" className="text-cream">
@@ -89,7 +89,7 @@ export function Process() {
 
       {/* Drafting compass */}
       <div
-        className="absolute bottom-[25%] right-[6%] w-24 h-32 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[25%] right-[6%] w-24 h-32 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-relativeScroll * 0.08}px) rotate(${5 + relativeScroll * 0.01}deg)` }}
       >
         <svg viewBox="0 0 70 100" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-cream">
@@ -109,12 +109,12 @@ export function Process() {
       </div>
 
       {/* Vertical lines */}
-      <div className="absolute left-[25%] top-0 w-px h-full bg-gradient-to-b from-transparent via-cream/5 to-transparent" />
-      <div className="absolute right-[30%] top-0 w-px h-full bg-gradient-to-b from-transparent via-cream/5 to-transparent" />
+      <div className="absolute left-[25%] top-0 w-px h-full bg-gradient-to-b from-transparent via-cream/20 to-transparent" />
+      <div className="absolute right-[30%] top-0 w-px h-full bg-gradient-to-b from-transparent via-cream/20 to-transparent" />
 
       {/* Ruler */}
       <div
-        className="absolute top-[45%] right-[3%] w-8 h-40 pointer-events-none opacity-[0.03]"
+        className="absolute top-[45%] right-[3%] w-8 h-40 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.06}px)` }}
       >
         <svg viewBox="0 0 20 120" fill="none" stroke="currentColor" strokeWidth="1" className="text-cream">
@@ -129,7 +129,7 @@ export function Process() {
 
       {/* Pencil */}
       <div
-        className="absolute bottom-[15%] left-[5%] w-6 h-28 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[15%] left-[5%] w-6 h-28 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-relativeScroll * 0.05}px) rotate(-15deg)` }}
       >
         <svg viewBox="0 0 15 80" fill="none" stroke="currentColor" strokeWidth="1" className="text-cream">

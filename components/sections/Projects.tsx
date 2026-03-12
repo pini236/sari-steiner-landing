@@ -80,7 +80,7 @@ export function Projects() {
 
       {/* Picture frames */}
       <div
-        className="absolute top-[8%] right-[6%] w-32 h-40 pointer-events-none opacity-[0.03]"
+        className="absolute top-[8%] right-[6%] w-32 h-40 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.08}px)` }}
       >
         <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -92,7 +92,7 @@ export function Projects() {
 
       {/* Lamp silhouette */}
       <div
-        className="absolute top-[40%] left-[3%] w-16 h-28 pointer-events-none opacity-[0.04]"
+        className="absolute top-[40%] left-[3%] w-16 h-28 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${relativeScroll * 0.06}px)` }}
       >
         <svg viewBox="0 0 50 90" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -104,7 +104,7 @@ export function Projects() {
 
       {/* Side table */}
       <div
-        className="absolute bottom-[15%] right-[4%] w-24 h-20 pointer-events-none opacity-[0.03]"
+        className="absolute bottom-[15%] right-[4%] w-24 h-20 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${-relativeScroll * 0.05}px)` }}
       >
         <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -126,7 +126,7 @@ export function Projects() {
 
       {/* Decorative arch */}
       <div
-        className="absolute top-[60%] right-[10%] w-20 h-32 pointer-events-none opacity-[0.03]"
+        className="absolute top-[60%] right-[10%] w-20 h-32 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.07}px) rotate(${relativeScroll * 0.01}deg)` }}
       >
         <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" strokeWidth="1.5">

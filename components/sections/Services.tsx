@@ -61,7 +61,7 @@ export function Services() {
 
       {/* Sofa silhouette */}
       <div
-        className="absolute top-[12%] right-[6%] w-48 h-28 pointer-events-none opacity-[0.03]"
+        className="absolute top-[12%] right-[6%] w-48 h-28 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.1}px)` }}
       >
         <svg viewBox="0 0 160 90" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -75,7 +75,7 @@ export function Services() {
 
       {/* Pendant light */}
       <div
-        className="absolute bottom-[30%] left-[4%] w-20 h-32 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[30%] left-[4%] w-20 h-32 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-relativeScroll * 0.08}px)` }}
       >
         <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -87,7 +87,7 @@ export function Services() {
 
       {/* Rug pattern */}
       <div
-        className="absolute bottom-[10%] right-[15%] w-40 h-24 pointer-events-none opacity-[0.02]"
+        className="absolute bottom-[10%] right-[15%] w-40 h-24 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.05}px)` }}
       >
         <svg viewBox="0 0 120 70" fill="none" stroke="currentColor" strokeWidth="1">
@@ -107,11 +107,11 @@ export function Services() {
       </div>
 
       {/* Vertical line */}
-      <div className="absolute left-[50%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
+      <div className="absolute left-[50%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
 
       {/* Small arch */}
       <div
-        className="absolute top-[50%] left-[8%] w-12 h-20 pointer-events-none opacity-[0.04]"
+        className="absolute top-[50%] left-[8%] w-12 h-20 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${relativeScroll * 0.06}px)` }}
       >
         <svg viewBox="0 0 40 60" fill="none" stroke="currentColor" strokeWidth="1.5">

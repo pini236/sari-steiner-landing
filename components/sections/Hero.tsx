@@ -1,33 +1,45 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import Image from 'next/image';
 import { useScrollPosition } from '@/hooks/useScroll';
 
+// Door animation sequence:
+// 1. Light intro plays (0-4s)
+// 2. Door frame draws with line animation (4-6.5s)
+// 3. Doors swing open (6.5-9s)
+// 4. Line-art interior revealed
+
 export function Hero() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [doorOpen, setDoorOpen] = useState(false);
+  const [phase, setPhase] = useState<'waiting' | 'drawing' | 'opening' | 'complete'>('waiting');
   const [showContent, setShowContent] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
   const { scrollY } = useScrollPosition();
 
-  // Parallax values based on scroll (door stays static once opened)
-  const contentY = scrollY * 0.15;
-  const decorY1 = scrollY * 0.4;
-  const decorY2 = scrollY * 0.25;
-  const opacity = Math.max(1 - scrollY / 600, 0);
-
+  // Sequence: wait for light to turn on, then draw door, then open
   useEffect(() => {
-    const timer1 = setTimeout(() => setIsLoaded(true), 300);
-    const timer2 = setTimeout(() => setDoorOpen(true), 1200);
-    const timer3 = setTimeout(() => setShowContent(true), 2200);
+    // Light turns on at ~2s, start door animation right after
+    const timer1 = setTimeout(() => setPhase('drawing'), 2200);
+    const timer2 = setTimeout(() => setPhase('opening'), 4500);
+    const timer3 = setTimeout(() => setPhase('complete'), 7000);
+    const timer4 = setTimeout(() => setShowContent(true), 2500);
 
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
       clearTimeout(timer3);
+      clearTimeout(timer4);
     };
   }, []);
+
+  const isDrawing = phase === 'drawing' || phase === 'opening' || phase === 'complete';
+  const isOpen = phase === 'opening' || phase === 'complete';
+  const isComplete = phase === 'complete';
+
+  // Parallax values based on scroll
+  const contentY = scrollY * 0.15;
+  const decorY1 = scrollY * 0.4;
+  const decorY2 = scrollY * 0.25;
+  const opacity = Math.max(1 - scrollY / 600, 0);
 
   return (
     <section
@@ -37,7 +49,7 @@ export function Hero() {
       {/* Floating decorative elements - interior design inspired */}
       {/* Small arched window */}
       <div
-        className="absolute top-[15%] left-[5%] w-20 h-32 pointer-events-none opacity-[0.04]"
+        className="absolute top-[15%] left-[5%] w-20 h-32 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${decorY1}px)` }}
       >
         <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -48,7 +60,7 @@ export function Hero() {
 
       {/* Chair silhouette */}
       <div
-        className="absolute top-[20%] right-[8%] w-24 h-24 pointer-events-none opacity-[0.03]"
+        className="absolute top-[20%] right-[8%] w-24 h-24 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${decorY2}px) rotate(${-5 - scrollY * 0.01}deg)` }}
       >
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -61,7 +73,7 @@ export function Hero() {
 
       {/* Botanical leaf */}
       <div
-        className="absolute bottom-[30%] left-[10%] w-16 h-24 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[30%] left-[10%] w-16 h-24 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-decorY1 * 0.5}px) rotate(${15 + scrollY * 0.02}deg)` }}
       >
         <svg viewBox="0 0 50 80" fill="none" stroke="currentColor" strokeWidth="1">
@@ -75,7 +87,7 @@ export function Hero() {
 
       {/* Floor plan hint */}
       <div
-        className="absolute top-[55%] right-[12%] w-28 h-28 pointer-events-none opacity-[0.03]"
+        className="absolute top-[55%] right-[12%] w-28 h-28 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${decorY2 * 0.7}px)` }}
       >
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
@@ -89,7 +101,7 @@ export function Hero() {
 
       {/* Small arch decoration */}
       <div
-        className="absolute bottom-[20%] right-[6%] w-12 h-16 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[20%] right-[6%] w-12 h-16 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${decorY1 * 0.3}px)` }}
       >
         <svg viewBox="0 0 40 60" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -98,8 +110,8 @@ export function Hero() {
       </div>
 
       {/* Vertical decorative lines */}
-      <div className="absolute left-[10%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
-      <div className="absolute right-[10%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
+      <div className="absolute left-[10%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
+      <div className="absolute right-[10%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
 
       {/* Navigation - fades with scroll */}
       <header
@@ -112,7 +124,7 @@ export function Hero() {
         <nav className="flex justify-between items-center max-w-[1400px] mx-auto">
           <div
             className={`transition-all duration-1000 ease-out ${
-              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+              showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
             }`}
           >
             <span className="font-serif text-sm tracking-elegant text-charcoal font-normal">
@@ -122,7 +134,7 @@ export function Hero() {
 
           <ul
             className={`hidden md:flex gap-10 transition-all duration-1000 ease-out delay-200 ${
-              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+              showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
             }`}
           >
             {['About', 'Projects', 'Services', 'Contact'].map((item) => (
@@ -139,7 +151,7 @@ export function Hero() {
 
           <button
             className={`md:hidden transition-all duration-1000 ease-out ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
+              showContent ? 'opacity-100' : 'opacity-0'
             }`}
             aria-label="Menu"
           >
@@ -153,31 +165,31 @@ export function Hero() {
 
       {/* Main Hero Content */}
       <div
-        className="relative z-10 flex-1 flex items-center justify-center px-8 md:px-16 pt-32"
+        className="relative z-10 flex-1 flex items-center justify-center px-8 md:px-16 pt-56 md:pt-32"
         style={{ opacity }}
       >
         <div className="max-w-[1400px] mx-auto w-full">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
 
             {/* Left: Door Animation - elegant open animation */}
             <div
               className="relative flex justify-center lg:justify-end order-1"
             >
               <div
-                className={`relative transition-all duration-1500 ease-out ${
-                  isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                }`}
+                className="relative transition-all duration-1000 ease-out"
+                style={{
+                  opacity: isDrawing ? 1 : 0.3,
+                  transform: isDrawing ? 'scale(1)' : 'scale(0.98)',
+                }}
               >
                 {/* 3D Door Container */}
-                <div className="perspective-container relative w-[220px] md:w-[260px] h-[370px] md:h-[440px]">
+                <div className="perspective-container relative w-[180px] md:w-[260px] h-[300px] md:h-[440px]">
 
                   {/* Door frame SVG */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <svg
                       viewBox="0 0 200 340"
-                      className={`w-full h-full transition-all duration-1000 ${
-                        isLoaded ? 'opacity-100' : 'opacity-0'
-                      }`}
+                      className="w-full h-full"
                       style={{ filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.06))' }}
                     >
                       <path
@@ -185,18 +197,35 @@ export function Hero() {
                         fill="none"
                         stroke="#3D3D3D"
                         strokeWidth="2"
-                        className={isLoaded ? 'draw-line' : ''}
-                        style={{ animationDelay: '0.3s' }}
+                        className={isDrawing ? 'draw-line' : ''}
+                        style={{
+                          strokeDasharray: isDrawing ? '1000' : '0',
+                          strokeDashoffset: isDrawing ? '0' : '1000',
+                          animationDelay: '0s',
+                          opacity: isDrawing ? 1 : 0,
+                        }}
                       />
                       <path
                         d="M30 340 L30 125 Q30 35 100 35 Q170 35 170 125 L170 340"
                         fill="none"
                         stroke="#3D3D3D"
                         strokeWidth="1.5"
-                        className={isLoaded ? 'draw-line' : ''}
-                        style={{ animationDelay: '0.5s' }}
+                        className={isDrawing ? 'draw-line' : ''}
+                        style={{
+                          animationDelay: '0.2s',
+                          opacity: isDrawing ? 1 : 0,
+                        }}
                       />
-                      <g stroke="#3D3D3D" strokeWidth="1" fill="none" className={isLoaded ? 'draw-line' : ''} style={{ animationDelay: '0.7s' }}>
+                      <g
+                        stroke="#3D3D3D"
+                        strokeWidth="1"
+                        fill="none"
+                        className={isDrawing ? 'draw-line' : ''}
+                        style={{
+                          animationDelay: '0.4s',
+                          opacity: isDrawing ? 1 : 0,
+                        }}
+                      >
                         <path d="M100 55 Q95 45 100 35 Q105 45 100 55"/>
                         <path d="M100 55 Q90 50 85 55 Q90 60 100 55"/>
                         <path d="M100 55 Q110 50 115 55 Q110 60 100 55"/>
@@ -207,22 +236,41 @@ export function Hero() {
                         <path d="M135 75 Q145 80 150 90"/>
                         <circle cx="152" cy="95" r="4"/>
                       </g>
-                      <path d="M40 120 L40 130 Q40 50 100 50 Q160 50 160 130 L160 120" fill="none" stroke="#3D3D3D" strokeWidth="1"/>
-                      <line x1="40" y1="130" x2="160" y2="130" stroke="#3D3D3D" strokeWidth="1.5"/>
-                      <line x1="15" y1="340" x2="185" y2="340" stroke="#3D3D3D" strokeWidth="2"/>
+                      <path
+                        d="M40 120 L40 130 Q40 50 100 50 Q160 50 160 130 L160 120"
+                        fill="none"
+                        stroke="#3D3D3D"
+                        strokeWidth="1"
+                        className={isDrawing ? 'draw-line' : ''}
+                        style={{
+                          animationDelay: '0.3s',
+                          opacity: isDrawing ? 1 : 0,
+                        }}
+                      />
+                      <line
+                        x1="40" y1="130" x2="160" y2="130"
+                        stroke="#3D3D3D"
+                        strokeWidth="1.5"
+                        style={{ opacity: isDrawing ? 1 : 0, transition: 'opacity 0.5s', transitionDelay: '0.6s' }}
+                      />
+                      <line
+                        x1="15" y1="340" x2="185" y2="340"
+                        stroke="#3D3D3D"
+                        strokeWidth="2"
+                        style={{ opacity: isDrawing ? 1 : 0, transition: 'opacity 0.5s', transitionDelay: '0.1s' }}
+                      />
                     </svg>
                   </div>
 
-                  {/* Left Door Panel - elegant open animation */}
+                  {/* Left Door Panel */}
                   <div
-                    className={`absolute left-[20%] top-[38.5%] w-[27.5%] h-[58.8%] bg-cream border border-charcoal/30 transition-all duration-[2s] ${
-                      doorOpen ? 'opacity-0' : 'opacity-100'
-                    }`}
+                    className="absolute left-[20%] top-[38.5%] w-[27.5%] h-[58.8%] bg-cream border border-charcoal/30"
                     style={{
                       transformOrigin: 'left center',
-                      transform: `perspective(800px) rotateY(${doorOpen ? -90 : 0}deg)`,
-                      transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                      transitionDelay: doorOpen ? '0s' : '0s',
+                      transform: `perspective(800px) rotateY(${isOpen ? -105 : 0}deg)`,
+                      transition: 'transform 2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s',
+                      opacity: isDrawing ? (isComplete ? 0 : 1) : 0,
+                      transitionDelay: isComplete ? '0.5s' : '0s',
                     }}
                   >
                     <div className="absolute inset-2 flex flex-col gap-2 p-1">
@@ -235,14 +283,13 @@ export function Hero() {
 
                   {/* Right Door Panel */}
                   <div
-                    className={`absolute right-[20%] top-[38.5%] w-[27.5%] h-[58.8%] bg-cream border border-charcoal/30 transition-all duration-[2s] ${
-                      doorOpen ? 'opacity-0' : 'opacity-100'
-                    }`}
+                    className="absolute right-[20%] top-[38.5%] w-[27.5%] h-[58.8%] bg-cream border border-charcoal/30"
                     style={{
                       transformOrigin: 'right center',
-                      transform: `perspective(800px) rotateY(${doorOpen ? 90 : 0}deg)`,
-                      transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                      transitionDelay: doorOpen ? '0s' : '0s',
+                      transform: `perspective(800px) rotateY(${isOpen ? 105 : 0}deg)`,
+                      transition: 'transform 2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s',
+                      opacity: isDrawing ? (isComplete ? 0 : 1) : 0,
+                      transitionDelay: isComplete ? '0.5s' : '0s',
                     }}
                   >
                     <div className="absolute inset-2 flex flex-col gap-2 p-1">
@@ -253,21 +300,142 @@ export function Hero() {
                     <div className="absolute left-2 top-1/2 w-1.5 h-3 rounded-full border border-charcoal/40" />
                   </div>
 
-                  {/* Revealed image */}
+                  {/* Line-art interior scene - revealed when doors open */}
                   <div
-                    className={`absolute left-[20%] right-[20%] top-[38.5%] h-[58.8%] overflow-hidden transition-opacity duration-1000 ${
-                      doorOpen ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    style={{ transitionDelay: '800ms' }}
+                    className="absolute left-[20%] right-[20%] top-[38.5%] h-[58.8%] overflow-hidden"
+                    style={{
+                      opacity: isOpen ? 1 : 0,
+                      transition: 'opacity 1.5s ease-out',
+                      transitionDelay: '0.5s',
+                    }}
                   >
-                    <Image
-                      src="/images/hero-project.jpg"
-                      alt="Interior Design Preview"
-                      fill
-                      className="object-cover"
-                      sizes="300px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-cream/20 to-transparent" />
+                    <svg
+                      viewBox="0 0 120 200"
+                      className="w-full h-full"
+                      preserveAspectRatio="xMidYMid slice"
+                    >
+                      {/* Floor line */}
+                      <line x1="0" y1="180" x2="120" y2="180" stroke="#3D3D3D" strokeWidth="1" />
+
+                      {/* Back wall with wainscoting */}
+                      <line x1="0" y1="120" x2="120" y2="120" stroke="#3D3D3D" strokeWidth="0.5" strokeDasharray="2 2" />
+
+                      {/* Arched window/mirror on back wall */}
+                      <path
+                        d="M45 40 L45 100 M75 40 L75 100 M45 40 Q60 20 75 40"
+                        fill="none"
+                        stroke="#3D3D3D"
+                        strokeWidth="1"
+                        className={isOpen ? 'draw-line' : ''}
+                        style={{ animationDelay: '0.8s' }}
+                      />
+                      <path
+                        d="M48 45 Q60 28 72 45"
+                        fill="none"
+                        stroke="#3D3D3D"
+                        strokeWidth="0.75"
+                        className={isOpen ? 'draw-line' : ''}
+                        style={{ animationDelay: '1s' }}
+                      />
+
+                      {/* Elegant console table */}
+                      <g className={isOpen ? 'draw-line' : ''} style={{ animationDelay: '1.2s' }}>
+                        <path
+                          d="M30 145 L30 180 M90 145 L90 180"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                        <path
+                          d="M25 145 L95 145"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1.5"
+                        />
+                        {/* Table decorative curve */}
+                        <path
+                          d="M30 150 Q60 155 90 150"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="0.75"
+                        />
+                      </g>
+
+                      {/* Vase on table */}
+                      <g className={isOpen ? 'draw-line' : ''} style={{ animationDelay: '1.4s' }}>
+                        <path
+                          d="M55 145 Q52 135 54 125 Q56 120 60 120 Q64 120 66 125 Q68 135 65 145"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                        {/* Flowers/branches */}
+                        <path d="M60 120 L60 105 Q55 100 58 95" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path d="M60 110 Q65 105 68 108" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path d="M60 115 Q53 112 50 115" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                      </g>
+
+                      {/* Side chair - elegant silhouette */}
+                      <g className={isOpen ? 'draw-line' : ''} style={{ animationDelay: '1.6s' }}>
+                        <path
+                          d="M8 180 L8 160 Q8 150 15 150 L20 150 Q25 150 25 160 L25 180"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                        <path
+                          d="M8 155 Q10 135 16 130 Q22 135 25 155"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                      </g>
+
+                      {/* Floor plant */}
+                      <g className={isOpen ? 'draw-line' : ''} style={{ animationDelay: '1.8s' }}>
+                        {/* Pot */}
+                        <path
+                          d="M100 180 L102 165 L112 165 L114 180"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                        {/* Plant stems and leaves */}
+                        <path d="M107 165 L107 145" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path d="M107 155 Q100 150 98 155 Q100 160 107 158" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path d="M107 148 Q115 143 117 148 Q114 153 107 151" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path d="M107 145 Q103 138 107 135 Q111 138 107 145" fill="none" stroke="#3D3D3D" strokeWidth="0.75" />
+                      </g>
+
+                      {/* Hanging pendant light */}
+                      <g className={isOpen ? 'draw-line' : ''} style={{ animationDelay: '2s' }}>
+                        <line x1="60" y1="0" x2="60" y2="25" stroke="#3D3D3D" strokeWidth="0.75" />
+                        <path
+                          d="M50 25 Q50 30 55 35 L65 35 Q70 30 70 25 Q65 22 60 22 Q55 22 50 25"
+                          fill="none"
+                          stroke="#3D3D3D"
+                          strokeWidth="1"
+                        />
+                      </g>
+
+                      {/* Picture frame on wall */}
+                      <rect
+                        x="10" y="55" width="20" height="25"
+                        fill="none"
+                        stroke="#3D3D3D"
+                        strokeWidth="0.75"
+                        className={isOpen ? 'draw-line' : ''}
+                        style={{ animationDelay: '2.2s' }}
+                      />
+                      <rect
+                        x="13" y="58" width="14" height="19"
+                        fill="none"
+                        stroke="#3D3D3D"
+                        strokeWidth="0.5"
+                        className={isOpen ? 'draw-line' : ''}
+                        style={{ animationDelay: '2.3s' }}
+                      />
+                    </svg>
                   </div>
                 </div>
               </div>

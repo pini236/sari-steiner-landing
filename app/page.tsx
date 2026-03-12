@@ -1,15 +1,19 @@
 import { Hero, About, Process, Projects, Marquee, Services, Contact } from '@/components/sections';
+import { LightPullIntro } from '@/components/intro/LightPullIntro';
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <About />
-      <Process />
-      <Projects />
-      <Marquee />
-      <Services />
-      <Contact />
-    </main>
+    <>
+      <LightPullIntro />
+      <main>
+        <Hero />
+        <About />
+        <Process />
+        <Projects />
+        <Marquee />
+        <Services />
+        <Contact />
+      </main>
+    </>
   );
 }

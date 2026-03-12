@@ -43,7 +43,7 @@ export function About() {
 
       {/* Large arched mirror frame */}
       <div
-        className="absolute -left-16 top-[15%] w-[280px] h-[400px] pointer-events-none opacity-[0.03]"
+        className="absolute -left-16 top-[15%] w-[280px] h-[400px] pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${parallax1}px)` }}
       >
         <svg viewBox="0 0 140 200" fill="none" stroke="currentColor" strokeWidth="1">
@@ -54,7 +54,7 @@ export function About() {
 
       {/* Chandelier silhouette */}
       <div
-        className="absolute right-[8%] top-[10%] w-32 h-40 pointer-events-none opacity-[0.03]"
+        className="absolute right-[8%] top-[10%] w-32 h-40 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${parallax2}px)` }}
       >
         <svg viewBox="0 0 100 130" fill="none" stroke="currentColor" strokeWidth="1">
@@ -73,12 +73,12 @@ export function About() {
       </div>
 
       {/* Vertical decorative lines */}
-      <div className="absolute left-[15%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
-      <div className="absolute right-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
+      <div className="absolute left-[15%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
+      <div className="absolute right-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
 
       {/* Vase silhouette */}
       <div
-        className="absolute bottom-[25%] right-[12%] w-20 h-32 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[25%] right-[12%] w-20 h-32 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-parallax1}px)` }}
       >
         <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -105,7 +105,7 @@ export function About() {
 
       {/* Window frame */}
       <div
-        className="absolute bottom-[15%] left-[5%] w-24 h-36 pointer-events-none opacity-[0.03]"
+        className="absolute bottom-[15%] left-[5%] w-24 h-36 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${parallax3}px)` }}
       >
         <svg viewBox="0 0 80 120" fill="none" stroke="currentColor" strokeWidth="1.5">

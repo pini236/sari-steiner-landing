@@ -62,7 +62,7 @@ export function Contact() {
 
       {/* Plant in pot */}
       <div
-        className="absolute top-[8%] right-[10%] w-28 h-40 pointer-events-none opacity-[0.03]"
+        className="absolute top-[8%] right-[10%] w-28 h-40 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.12}px)` }}
       >
         <svg viewBox="0 0 80 120" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -78,7 +78,7 @@ export function Contact() {
 
       {/* Candle holder */}
       <div
-        className="absolute bottom-[20%] left-[6%] w-16 h-28 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[20%] left-[6%] w-16 h-28 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${-relativeScroll * 0.08}px)` }}
       >
         <svg viewBox="0 0 50 90" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -92,7 +92,7 @@ export function Contact() {
 
       {/* Books stack */}
       <div
-        className="absolute top-[35%] left-[3%] w-24 h-20 pointer-events-none opacity-[0.03]"
+        className="absolute top-[35%] left-[3%] w-24 h-20 pointer-events-none opacity-[0.12]"
         style={{ transform: `translateY(${relativeScroll * 0.06}px)` }}
       >
         <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -112,12 +112,12 @@ export function Contact() {
       </div>
 
       {/* Vertical decorative lines */}
-      <div className="absolute left-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
-      <div className="absolute right-[25%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/5 to-transparent" />
+      <div className="absolute left-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
+      <div className="absolute right-[25%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
 
       {/* Arched doorway small */}
       <div
-        className="absolute bottom-[35%] right-[4%] w-14 h-24 pointer-events-none opacity-[0.04]"
+        className="absolute bottom-[35%] right-[4%] w-14 h-24 pointer-events-none opacity-[0.15]"
         style={{ transform: `translateY(${relativeScroll * 0.05}px)` }}
       >
         <svg viewBox="0 0 40 70" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -330,54 +330,44 @@ export function Contact() {
         </div>
       </div>
 
-      {/* Footer - elegant and minimal */}
-      <footer className="relative z-10 mt-40 pt-16 border-t border-charcoal/10">
+      {/* Footer - minimal and centered */}
+      <footer className="relative z-10 mt-24 py-12 border-t border-charcoal/10">
         <div className="max-w-[1400px] mx-auto px-8 md:px-16">
-          <div className="grid grid-cols-12 gap-8 items-center">
-            {/* Logo/Door icon */}
-            <div className="col-span-12 md:col-span-4 flex items-center gap-6">
-              <svg viewBox="0 0 200 340" className="w-10 h-14 opacity-30" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20 340 L20 120 Q20 20 100 20 Q180 20 180 120 L180 340" />
-                <line x1="100" y1="130" x2="100" y2="340" strokeWidth="1" />
-                <circle cx="100" cy="50" r="4" />
-              </svg>
-              <div>
-                <span className="font-serif text-sm tracking-elegant text-charcoal block">
-                  SARI STEINER
-                </span>
-                <span className="font-serif text-xs text-charcoal-muted italic">
-                  Architecture & Design
-                </span>
-              </div>
-            </div>
+          {/* Centered content */}
+          <div className="flex flex-col items-center text-center">
+            {/* Decorative arch */}
+            <svg viewBox="0 0 80 50" className="w-16 h-10 mb-6 opacity-20" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M5 50 L5 20 Q5 5 40 5 Q75 5 75 20 L75 50" />
+            </svg>
 
-            {/* Navigation */}
-            <div className="col-span-12 md:col-span-4 flex justify-center gap-8">
-              {['About', 'Projects', 'Services'].map((item) => (
+            {/* Name */}
+            <p className="font-serif text-sm tracking-elegant text-charcoal mb-2">
+              SARI STEINER
+            </p>
+            <p className="font-serif text-xs text-charcoal-muted italic mb-8">
+              Architecture & Design · Tel Aviv
+            </p>
+
+            {/* Simple nav row */}
+            <div className="flex items-center gap-8 mb-8">
+              {['About', 'Projects', 'Services', 'Contact'].map((item, i) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="text-xs tracking-elegant text-charcoal-muted hover:text-charcoal font-sans transition-colors"
+                  className="text-[11px] tracking-wide text-charcoal-muted hover:text-charcoal font-sans transition-colors"
                 >
                   {item}
                 </a>
               ))}
             </div>
 
-            {/* Copyright */}
-            <div className="col-span-12 md:col-span-4 text-center md:text-right">
-              <p className="text-xs text-charcoal-muted font-sans">
-                © {new Date().getFullYear()} All rights reserved
-              </p>
-            </div>
-          </div>
+            {/* Divider */}
+            <div className="w-12 h-px bg-charcoal/15 mb-8" />
 
-          {/* Bottom decoration */}
-          <div className="mt-12 flex justify-center">
-            <div
-              className="w-px h-12 bg-gradient-to-b from-charcoal/20 to-transparent"
-              style={{ transform: `scaleY(${1 + relativeScroll * 0.001})` }}
-            />
+            {/* Copyright */}
+            <p className="text-[10px] text-charcoal/40 font-sans">
+              © {new Date().getFullYear()}
+            </p>
           </div>
         </div>
       </footer>
