@@ -38,7 +38,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
-      <body className="font-sans bg-cream text-charcoal antialiased">
+      <body className="font-sans bg-cream text-charcoal antialiased grain-overlay">
         {children}
       </body>
     </html>
