@@ -1,4 +1,4 @@
-import { Hero, About, Process, Projects, Marquee, Services, Contact } from '@/components/sections';
+import { Hero, HouseAnimation, About, Process, Projects, Marquee, Services, Contact } from '@/components/sections';
 import { LightPullIntro } from '@/components/intro/LightPullIntro';
 
 export default function Home() {
@@ -7,6 +7,7 @@ export default function Home() {
       <LightPullIntro />
       <main>
         <Hero />
+        <HouseAnimation />
         <About />
         <Process />
         <Projects />

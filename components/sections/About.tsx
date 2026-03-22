@@ -13,9 +13,7 @@ export function About() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.1 }
     );
@@ -39,11 +37,12 @@ export function About() {
       id="about"
       className="relative bg-cream-dark py-40 md:py-56 overflow-hidden"
     >
-      {/* Interior design inspired decorative elements */}
+      {/* Section divider */}
+      <div className="absolute top-0 left-[10%] right-[10%] section-divider" />
 
-      {/* Large arched mirror frame */}
+      {/* Decorative elements — refined */}
       <div
-        className="absolute -left-16 top-[15%] w-[280px] h-[400px] pointer-events-none opacity-[0.12]"
+        className="absolute -left-16 top-[15%] w-[280px] h-[400px] pointer-events-none opacity-[0.06]"
         style={{ transform: `translateY(${parallax1}px)` }}
       >
         <svg viewBox="0 0 140 200" fill="none" stroke="currentColor" strokeWidth="1">
@@ -52,9 +51,8 @@ export function About() {
         </svg>
       </div>
 
-      {/* Chandelier silhouette */}
       <div
-        className="absolute right-[8%] top-[10%] w-32 h-40 pointer-events-none opacity-[0.12]"
+        className="absolute right-[8%] top-[10%] w-32 h-40 pointer-events-none opacity-[0.06]"
         style={{ transform: `translateY(${parallax2}px)` }}
       >
         <svg viewBox="0 0 100 130" fill="none" stroke="currentColor" strokeWidth="1">
@@ -62,72 +60,41 @@ export function About() {
           <ellipse cx="50" cy="35" rx="25" ry="8" />
           <path d="M25 35 Q15 50 20 70" />
           <path d="M75 35 Q85 50 80 70" />
-          <path d="M35 38 Q30 55 35 75" />
-          <path d="M65 38 Q70 55 65 75" />
           <circle cx="20" cy="75" r="8" />
           <circle cx="80" cy="75" r="8" />
-          <circle cx="35" cy="80" r="6" />
-          <circle cx="65" cy="80" r="6" />
           <circle cx="50" cy="85" r="10" />
         </svg>
       </div>
 
-      {/* Vertical decorative lines */}
-      <div className="absolute left-[15%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
-      <div className="absolute right-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-charcoal/20 to-transparent" />
+      {/* Gold accent lines */}
+      <div className="absolute left-[15%] top-0 w-px h-full bg-gradient-to-b from-transparent via-gold/10 to-transparent" />
+      <div className="absolute right-[20%] top-0 w-px h-full bg-gradient-to-b from-transparent via-gold/10 to-transparent" />
 
-      {/* Vase silhouette */}
+      {/* Floating words */}
       <div
-        className="absolute bottom-[25%] right-[12%] w-20 h-32 pointer-events-none opacity-[0.15]"
-        style={{ transform: `translateY(${-parallax1}px)` }}
-      >
-        <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M25 10 Q15 10 15 20 L15 25 Q5 40 10 70 Q12 90 20 95 L40 95 Q48 90 50 70 Q55 40 45 25 L45 20 Q45 10 35 10 Z" />
-          <ellipse cx="30" cy="10" rx="8" ry="3" />
-          <path d="M20 20 Q25 15 30 8" />
-          <path d="M20 30 Q25 40 30 25" />
-        </svg>
-      </div>
-
-      {/* Floating words - parallax */}
-      <div
-        className="absolute top-[15%] left-[8%] font-serif text-7xl md:text-8xl text-charcoal/[0.03] pointer-events-none select-none"
+        className="absolute top-[15%] left-[8%] font-serif text-7xl md:text-8xl text-charcoal/[0.02] pointer-events-none select-none"
         style={{ transform: `translateY(${parallax2}px) rotate(-5deg)` }}
       >
         space
       </div>
       <div
-        className="absolute bottom-[20%] right-[5%] font-serif text-6xl md:text-7xl text-charcoal/[0.03] pointer-events-none select-none italic"
+        className="absolute bottom-[20%] right-[5%] font-serif text-6xl md:text-7xl text-charcoal/[0.02] pointer-events-none select-none italic"
         style={{ transform: `translateY(${-parallax1}px) rotate(3deg)` }}
       >
         soul
       </div>
 
-      {/* Window frame */}
-      <div
-        className="absolute bottom-[15%] left-[5%] w-24 h-36 pointer-events-none opacity-[0.12]"
-        style={{ transform: `translateY(${parallax3}px)` }}
-      >
-        <svg viewBox="0 0 80 120" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <rect x="5" y="5" width="70" height="110" />
-          <line x1="40" y1="5" x2="40" y2="115" />
-          <line x1="5" y1="60" x2="75" y2="60" />
-          <path d="M10 10 L35 55 M45 10 L70 55" strokeWidth="0.5" />
-        </svg>
-      </div>
-
       <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16">
-        {/* Main headline - full width, dramatic */}
+        {/* Main headline */}
         <div className="mb-32">
           <p
-            className={`text-[10px] tracking-elegant text-charcoal-muted mb-8 font-sans transition-all duration-1000 ease-out ${
+            className={`text-[10px] tracking-elegant text-gold-dark mb-8 font-sans transition-all duration-1000 ease-out ${
               isVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
             THE PHILOSOPHY
           </p>
 
-          {/* Animated headline with staggered words */}
           <div className="overflow-hidden">
             <h2
               className={`font-serif text-5xl md:text-7xl lg:text-8xl font-light text-charcoal leading-[1.1] transition-all duration-1000 ease-out delay-200 ${
@@ -144,7 +111,7 @@ export function About() {
               }`}
               style={{ transform: `translateX(${parallax3}px)` }}
             >
-              <span className="italic text-charcoal-light">dialogue</span>
+              <span className="italic text-gradient-gold">dialogue</span>
             </h2>
           </div>
           <div className="overflow-hidden mt-2">
@@ -153,7 +120,7 @@ export function About() {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-full'
               }`}
             >
-              between <span className="italic text-charcoal-light">space</span>
+              between <span className="italic text-gradient-gold">space</span>
             </h2>
           </div>
           <div className="overflow-hidden mt-2">
@@ -163,38 +130,46 @@ export function About() {
               }`}
               style={{ transform: `translateX(${-parallax3 * 0.5}px)` }}
             >
-              & <span className="italic text-charcoal-light">soul</span>
+              & <span className="italic text-gradient-gold">soul</span>
             </h2>
           </div>
         </div>
 
-        {/* Content grid - asymmetric */}
+        {/* Content grid — split-screen inspired */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Image - offset position */}
+          {/* Image — with reveal mask */}
           <div
             className={`lg:col-span-5 lg:col-start-1 transition-all duration-1000 ease-out delay-300 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
             }`}
             style={{ transform: `translateY(${parallax1 * 0.5}px)` }}
           >
-            <div className="relative">
-              <div className="absolute -top-6 -left-6 w-full h-full border border-charcoal/10" />
+            <div className="relative group">
+              {/* Golden frame accent */}
+              <div
+                className="absolute -top-4 -left-4 w-full h-full border border-gold/20 transition-all duration-700 group-hover:border-gold/40 group-hover:-top-6 group-hover:-left-6"
+              />
               <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src="/images/portrait.jpg"
-                  alt="Sari Steiner"
-                  fill
-                  className="object-cover grayscale-[30%] hover:grayscale-0 transition-all duration-1000"
-                  sizes="(max-width: 768px) 100vw, 40vw"
-                />
+                <div className={isVisible ? 'image-reveal' : 'opacity-0'} style={{ animationDelay: '0.6s', width: '100%', height: '100%' }}>
+                  <Image
+                    src="/images/portrait.jpg"
+                    alt="Sari Steiner"
+                    fill
+                    className="object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                  />
+                </div>
+                {/* Golden corner accent */}
+                <div className="absolute bottom-0 right-0 w-20 h-20 border-r-2 border-b-2 border-gold/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               </div>
-              <p className="mt-6 text-[10px] tracking-elegant text-charcoal-muted font-sans">
+              <p className="mt-6 text-[10px] tracking-elegant text-gold-dark font-sans flex items-center gap-3">
+                <span className="w-8 h-px bg-gold/40" />
                 FOUNDER & PRINCIPAL
               </p>
             </div>
           </div>
 
-          {/* Text content - offset right */}
+          {/* Text content */}
           <div
             className={`lg:col-span-5 lg:col-start-8 lg:mt-32 transition-all duration-1000 ease-out delay-500 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
@@ -209,13 +184,13 @@ export function About() {
                 Drawing from classical architecture and vintage European aesthetics, each project becomes a timeless expression of its inhabitants.
               </p>
 
-              <blockquote className="pl-8 border-l border-charcoal/20 my-12">
+              <blockquote className="pl-8 border-l-2 border-gold/40 my-12">
                 <p className="font-serif text-2xl text-charcoal italic leading-relaxed">
                   "Every space has a story waiting to be told."
                 </p>
               </blockquote>
 
-              {/* Stats - horizontal */}
+              {/* Stats with gold accents */}
               <div className="flex gap-12 pt-8">
                 {[
                   { number: '10+', label: 'Years' },
@@ -229,7 +204,7 @@ export function About() {
                     }`}
                     style={{ transitionDelay: `${800 + i * 100}ms` }}
                   >
-                    <p className="font-serif text-4xl text-charcoal font-light">{stat.number}</p>
+                    <p className="font-serif text-4xl text-gradient-gold font-light">{stat.number}</p>
                     <p className="text-[9px] tracking-wide-elegant text-charcoal-muted font-sans mt-1">
                       {stat.label.toUpperCase()}
                     </p>
